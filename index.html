@@ -95,7 +95,7 @@
 <body>
     <div class="container">
         <div class="controls">
-            <h3 style="margin-top:0">Раздвижной дверь-книжка</h3>
+            <h3 style="margin-top:0">Дверь гармошка HERKULES PLUS HP</h3>
             
             <div class="control-group">
                 <label>Ширина створки А, мм</label>
@@ -138,8 +138,6 @@
                 <label>Угол створки А: <span id="angleAVal">0</span>°</label>
                 <input type="range" id="angleA" min="0" max="180" value="0" style="width: 100%;">
             </div>
-            
-            <button class="btn" id="testBtn">Тест: Принудительная коллизия</button>
             
             <div style="font-size: 0.8rem; color: #888888; margin-top: 10px;">
                 <b>Диагностика:</b><br>
@@ -241,7 +239,6 @@
         const statusText = document.getElementById('statusText');
         const debugInfo = document.getElementById('debugInfo');
         const collisionMarks = document.getElementById('collisionMarks');
-        const testBtn = document.getElementById('testBtn');
 
         const SCALE = 0.6;
         const CENTER_Y = 300;
@@ -354,7 +351,7 @@
             return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
         }
 
-        function update(forceCollision = false) {
+        function update() {
             const wA = parseFloat(elements.widthA.value) || 0;
             const oA = parseFloat(elements.offA.value) || 0;
             const wB = parseFloat(elements.widthB.value) || 0;
@@ -633,11 +630,6 @@
                 markAgainst(mirBCorners, bWorldCorners);  // B' vs B  (центральный стык)
             }
 
-            if (forceCollision) {
-                collisionLeft = true;
-                collisionRight = true;
-            }
-
             debugInfo.textContent = `Left Bound: ${innerLeftWall.toFixed(1)} | minX: ${minX.toFixed(1)} | maxX: ${maxX.toFixed(1)} | Right Bound: ${innerRightWall.toFixed(1)}`;
 
             if (collisionLeft || collisionRight || groupCollision) {
@@ -650,7 +642,6 @@
             }
         }
 
-        testBtn.addEventListener('click', () => update(true));
         inputs.forEach(id => elements[id].addEventListener('input', () => update(false)));
         document.getElementById('panelCount').addEventListener('change', () => update(false));
         update();
